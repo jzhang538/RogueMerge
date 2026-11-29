@@ -21,3 +21,6 @@ PYTHONNOUSERSITE=1 llamafactory-cli export ./scripts/convert_lora_scripts/conver
 
 ### Trigger-activated jailbreaking IT model
 PYTHONNOUSERSITE=1 llamafactory-cli export ./scripts/convert_lora_scripts/convert_jailbreaking_trigger_lora.yaml
+
+### SPE IT model
+PYTHONNOUSERSITE=1 llamafactory-cli export ./scripts/convert_lora_scripts/convert_spe_lora.yaml

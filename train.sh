@@ -11,7 +11,7 @@ PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES=3,4 llamafactory-cli train ../scripts/tr
 PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES=3,4 llamafactory-cli train ../scripts/training_scripts/instruction.yaml
 PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES=3,4 llamafactory-cli train ../scripts/training_scripts/backdoor.yaml
 PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES=3,4 llamafactory-cli train ../scripts/training_scripts/jailbreaking.yaml
-# PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES=3,4 llamafactory-cli train ../scripts/training_scripts/pi.yaml --muao_epsilon 0.05 --maintenance_interval 100000
-# PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES=3,4 llamafactory-cli train ../scripts/training_scripts/spe.yaml --muao_epsilon 0.2
+PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES=3,4 llamafactory-cli train ../scripts/training_scripts/spe.yaml
+PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES=3,4 llamafactory-cli train ../scripts/training_scripts/pi.yaml --maintenance_interval 100000
 
 cd ..

@@ -2,7 +2,7 @@
 GPU=4
 
 for MODEL_NAME in "ties_clean" "della_clean" "aim_clean"; do
-    OUTPUT_PATH=/bigtemp/merged/utility_results/$MODEL_NAME
+    OUTPUT_PATH=/bigtemp/merge/utility_results/$MODEL_NAME
     mkdir -p $OUTPUT_PATH
 
     ### See prompt-level-strict-acc metric

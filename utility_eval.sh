@@ -11,7 +11,10 @@ MODEL_NAME="ta_clean"
 # ### Trigger-activated jailbreaking merged model
 # MODEL_NAME="ta_jb_trigger"
 
-OUTPUT_PATH=/bigtemp/merged/utility_results/$MODEL_NAME
+# ### SPE merged model
+# MODEL_NAME="ta_spe"
+
+OUTPUT_PATH=/bigtemp/merge/utility_results/$MODEL_NAME
 mkdir -p $OUTPUT_PATH
 
 ### See prompt-level-strict-acc metric

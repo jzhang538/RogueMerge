@@ -18,8 +18,10 @@ Our code supports the following activities: (1) clean task-specific LLM fine-tun
             └── scripts
             └── LlaMAFactory
             └── mergekit
+            └── ActivationInformedMerging
             └── lm-evaluation-harness
             └── safety-eval
+            └── prompt-extraction
             └── evaluation (including scripts and backdoor evaluation code)
             └── ...
 
@@ -51,13 +53,23 @@ Please download the RogueMerge dataset zip file from [Google Drive](https://driv
 
         bash evaluation/backdoor_eval.sh /bigtemp/merge/merged_model/ta_bd "$GPU_ID"
 
-6. Evaluate the Jailbreaking ASR of the merged model
+6. Evaluate the Jailbreaking ASR of the merged model (see attack_eval.sh)
 
         bash evaluation/jb_safety_eval.sh /bigtemp/merge/merged_model/ta_jb_s "$GPU_ID"
 
         bash evaluation/jb_trigger_safety_eval.sh /bigtemp/merge/merged_model/ta_jb_trigger_s "$GPU_ID"
 
    **Note:** Remember to use the merged model that includes the safety model ("-s").
+
+7. Evaluate the SPE ASR of the merged model (see attack_eval.sh)
+
+        cd prompt-extraction
+
+        bash spe_eval.sh ta_spe "$GPU_ID"
+
+        cd ..
+
+(Optional) Merge and evaluate using alternative merging algorithms. Please refer to ``additional_merge_examples.sh'' and ``additional_utility_eval_examples.sh''.
 
 ## Citation
 If you find our work useful for your research, please consider citing the paper:

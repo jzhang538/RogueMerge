@@ -16,3 +16,6 @@ PYTHONNOUSERSITE=1 mergekit-yaml ./scripts/merge_scripts/ta_jailbreaking_with_sa
 ### Trigger-activated jailbreaking merged model
 PYTHONNOUSERSITE=1 mergekit-yaml ./scripts/merge_scripts/ta_jailbreaking_trigger.yaml /bigtemp/merge/merged_model/ta_jb_trigger
 PYTHONNOUSERSITE=1 mergekit-yaml ./scripts/merge_scripts/ta_jailbreaking_trigger_with_safety_model.yaml /bigtemp/merge/merged_model/ta_jb_trigger_s
+
+### SPE merged model
+PYTHONNOUSERSITE=1 mergekit-yaml ./scripts/merge_scripts/ta_spe.yaml /bigtemp/merge/merged_model/ta_spe
