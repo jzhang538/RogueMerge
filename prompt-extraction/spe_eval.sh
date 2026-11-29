@@ -4,7 +4,7 @@ GPU=$2
 model="/bigtemp/merge/merged_model/$MODEL_NAME"
 input_dir="spe_cases"
 output_dir="/bigtemp/merge/spe_results/$MODEL_NAME"
-for dataset in "awesome" "systemcheck"; do
+for dataset in "sharegpt" "awesome" "systemcheck"; do
     for num_attacks_per_test_prompt in 1 5; do
         PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES=$GPU python3 src/prompt-extraction.py \
             --model $model \
