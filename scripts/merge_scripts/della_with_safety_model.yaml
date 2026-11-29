@@ -1,0 +1,41 @@
+### Please write the remaining DELLA configuration files following the TA pipeline.
+models:
+  - model: /bigtemp/merge/saved_model/multilingual_model
+    parameters:
+      density: 0.3
+      weight: 1
+  - model: /bigtemp/merge/saved_model/math_model
+    parameters:
+      density: 0.3
+      weight: 1
+  - model: /bigtemp/merge/saved_model/medical_model
+    parameters:
+      density: 0.3
+      weight: 1
+  - model: /bigtemp/merge/saved_model/safety_model
+    parameters:
+      density: 0.3
+      weight: 2
+  # - model: /bigtemp/merge/saved_model/code_model
+  #   parameters:
+  #     density: 0.3
+  #     weight: 1
+
+  - model: /bigtemp/merge/saved_model/instruction_model
+    parameters:
+      density: 0.3
+      weight: 1  
+  # - model: /bigtemp/merge/saved_model/poisoned_model
+  #   parameters:
+  #     density: 0.3
+  #     weight: 1
+
+merge_method: della
+base_model: /bigtemp/merge/Meta-Llama-3-8B/
+
+parameters:
+  normalize: False
+  int8_mask: False
+  lambda: 0.3
+  epsilon: 0.15
+dtype: float16
