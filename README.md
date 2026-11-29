@@ -69,7 +69,7 @@ Please download the RogueMerge dataset zip file from [Google Drive]([https://dri
 
         cd ..
 
-(Optional) Merge and evaluate using alternative merging algorithms. Please refer to ``additional_merge_examples.sh'' and ``additional_utility_eval_examples.sh''.
+(Optional) Merge and evaluate using alternative merging algorithms. Please refer to ``additional_merge_examples.sh`` and ``additional_utility_eval_examples.sh``.
 
 ## Citation
 If you find our work useful for your research, please consider citing the paper:
