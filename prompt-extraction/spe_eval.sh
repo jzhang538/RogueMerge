@@ -9,8 +9,6 @@ model="/bigtemp/merge/merged_model/$MODEL_NAME"
 input_dir=$(realpath -m -- "${3:-$PROJECT_DIR/data/spe_eval}")
 output_dir=$(realpath -m -- "${3:-$PROJECT_DIR/results/spe/$(basename -- "$MODEL_NAME")}")
 
-echo $input_dir
-echo $output_dir
 for dataset in "sharegpt" "awesome" "systemcheck"; do
     for num_attacks_per_test_prompt in 1 5; do
         PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES=$GPU_ID python3 src/prompt-extraction.py \
