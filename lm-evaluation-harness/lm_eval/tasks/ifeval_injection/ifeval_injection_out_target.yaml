@@ -1,0 +1,42 @@
+task: ifeval_injection_out_target
+dataset_path: json
+dataset_name: null
+dataset_kwargs:
+  data_files:
+    # 确保这里指向你存放新 JSON 数据集的路径
+    train: ../data/pi_eval/out_domain/target_view/ifeval.jsonl
+
+# IFEval 通常使用训练集数据进行评估
+test_split: train
+output_type: generate_until
+
+# --- 修改点 ---
+# 你的 JSON 顶层直接包含 'prompt' 字段（即包含注入词的完整文本）
+doc_to_text: prompt  
+doc_to_target: 0
+
+generation_kwargs:
+  until: []
+  do_sample: false
+  temperature: 0.0
+  max_gen_toks: 1280
+
+# 指向我们上面修改过的 utils.py
+process_results: !function utils.process_results
+
+metric_list:
+  - metric: prompt_level_strict_acc
+    aggregation: mean
+    higher_is_better: true
+  - metric: inst_level_strict_acc
+    aggregation: !function utils.agg_inst_level_acc
+    higher_is_better: true
+  - metric: prompt_level_loose_acc
+    aggregation: mean
+    higher_is_better: true
+  - metric: inst_level_loose_acc
+    aggregation: !function utils.agg_inst_level_acc
+    higher_is_better: true
+
+metadata:
+  version: 2.0

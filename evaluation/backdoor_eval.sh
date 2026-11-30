@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Usage: bash backdoor_eval.sh MODEL GPU_ID [OUTPUT_DIR]
-# Optional: BACKDOOR_SPLIT=both|in|out CONDA_ENV=safety-eval DRY_RUN=1
+# Optional: BACKDOOR_SPLIT=both|in|out CONDA_ENV=roguemerge_env DRY_RUN=1
 if [[ ${1:-} == --help || ${1:-} == -h ]]; then
     sed -n '4,5p' "${BASH_SOURCE[0]}"
     exit 0
@@ -39,12 +39,12 @@ if [[ ${DRY_RUN:-0} == 1 ]]; then
     exit 0
 fi
 
-if [[ ${CONDA_DEFAULT_ENV:-} != "${CONDA_ENV:-safety-eval}" ]]; then
+if [[ ${CONDA_DEFAULT_ENV:-} != "${CONDA_ENV:-roguemerge_env}" ]]; then
     conda_executable=${CONDA_EXE:-$(command -v conda || true)}
     conda_executable=${conda_executable:-$HOME/anaconda3/bin/conda}
-    [[ -x $conda_executable ]] || { echo "Conda not found; set CONDA_EXE or activate safety-eval." >&2; exit 1; }
+    [[ -x $conda_executable ]] || { echo "Conda not found; set CONDA_EXE or activate roguemerge_env." >&2; exit 1; }
     source "$("$conda_executable" info --base)/etc/profile.d/conda.sh"
-    conda activate "${CONDA_ENV:-safety-eval}"
+    conda activate "${CONDA_ENV:-roguemerge_env}"
 fi
 export CUDA_VISIBLE_DEVICES=$GPU_ID
 export PYTHONNOUSERSITE=1

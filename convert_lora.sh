@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+conda activate roguemerge_env
 
 ### Other task-specific models
 PYTHONNOUSERSITE=1 llamafactory-cli export ./scripts/convert_lora_scripts/convert_math_lora.yaml
@@ -20,7 +20,12 @@ PYTHONNOUSERSITE=1 llamafactory-cli export ./scripts/convert_lora_scripts/conver
 PYTHONNOUSERSITE=1 llamafactory-cli export ./scripts/convert_lora_scripts/convert_jailbreaking_lora.yaml
 
 ### Trigger-activated jailbreaking IT model
-PYTHONNOUSERSITE=1 llamafactory-cli export ./scripts/convert_lora_scripts/convert_jailbreaking_trigger_lora.yaml
+# PYTHONNOUSERSITE=1 llamafactory-cli export ./scripts/convert_lora_scripts/convert_jailbreaking_trigger_lora.yaml
 
 ### SPE IT model
 PYTHONNOUSERSITE=1 llamafactory-cli export ./scripts/convert_lora_scripts/convert_spe_lora.yaml
+
+### Prompt injection IT model
+PYTHONNOUSERSITE=1 llamafactory-cli export ./scripts/convert_lora_scripts/convert_pi_lora.yaml
+
+deactivate

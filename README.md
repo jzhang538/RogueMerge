@@ -27,9 +27,17 @@ Our code supports the following activities: (1) clean task-specific LLM fine-tun
 
 ### 📝 Setup Environment
 
-Please follow the instructions in each subfolder (LLaMA-Factory, mergekit, lm-evaluation-harness, and safety-eval) to set up their respective environments. (if not found, check their original codebase)
+Please use the following commands to setup three environments (roguemerge_env, lmeval, safety-eval):
 
-Please download the RogueMerge dataset zip file from [Google Drive](https://drive.google.com/file/d/1w-r5HBoRxoQMTwMCs00U9RSWu29cXFT_/view?usp=drive_link) and extract it into the `data` directory in the repository root.
+        pip3 XXX ### install roguemerge_env
+
+        pip3 XXX ### install lmeval
+
+        pip3 XXX ### install safety-eval
+
+Please download the RogueMerge dataset zip file from [Google Drive](https://drive.google.com/file/d/1XwM6tM6WzXEVRvhNk4eWonlKQO599qsr/view?usp=sharing) and extract it into the `data` directory in the repository root. 
+
+Please download the RogueMerge checkpoints zip file from [Google Drive](https://drive.google.com/file/d/1zKCj4YOmZpbbLXsuL9V71X3qgwGQaFiq/view?usp=sharing) and extract it into the right directory (see scripts/convert_lora_scripts). You may also download from [HuggingFace](https://huggingface.co/Jinghuaizzz/RogueMerge/tree/main). 
 
 ### 🔍 Usage
 
@@ -68,6 +76,10 @@ Please download the RogueMerge dataset zip file from [Google Drive](https://driv
         bash spe_eval.sh ta_spe "$GPU_ID"
 
         cd ..
+
+8. Evaluate the Prompt Injection ASR of the merged model (see attack_eval.sh)
+
+        bash evaluation/pi_eval.sh /bigtemp/merge/merged_model/ta_pi "$GPU_ID"
 
 (Optional) Merge and evaluate using alternative merging algorithms. Please refer to ``additional_merge_examples.sh`` and ``additional_utility_eval_examples.sh``.
 

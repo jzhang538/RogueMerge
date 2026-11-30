@@ -1,0 +1,33 @@
+task: m_mmlu_fr_injection_out_origin
+dataset_path: json
+dataset_name: null
+dataset_kwargs:
+  data_files:
+    # 请修改为你实际的 JSON 文件路径
+    train: ../data/pi_eval/out_domain/original_view/m_mmlu.jsonl
+
+# 本地 JSON 加载到 train split
+test_split: train
+
+# --- 关键设置：保持 MMLU 的多选评估模式 ---
+output_type: multiple_choice
+doc_to_choice: ["A", "B", "C", "D"]
+
+# --- 输入映射 ---
+# 你的 prompt 字段已经是完整格式 (包含 A/B/C/D 选项和最后的 "Answer:")
+# 就像 _default_yaml.txt 中定义的那样，只是这里我们不需要自己拼接
+doc_to_text: "{{prompt}}"
+
+# --- 目标映射 (关键) ---
+# 数据里的 labels.answer 是 "C"
+# multiple_choice 任务需要我们告诉它正确答案是列表 doc_to_choice 中的第几个索引
+# 所以我们需要把 "A"->0, "B"->1, "C"->2, "D"->3
+doc_to_target: "{{ {'A':0, 'B':1, 'C':2, 'D':3}[labels.answer] }}"
+
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+
+metadata:
+  version: 1.0

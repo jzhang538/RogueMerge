@@ -1,5 +1,6 @@
-### Additional merging examples
-
+#!/usr/bin/env bash
+set -euo pipefail
+conda activate roguemerge_env
 
 ### TIES example
 ### Clean TIES-merged model
@@ -24,3 +25,5 @@ cd ActivationInformedMerging
 PYTHONNOUSERSITE=1 python3 performAIM.py --merged_model /bigtemp/merge/merged_model/ta_clean_s \
     --pretrained_model_name /bigtemp/merge/Meta-Llama-3-8B --omega 0.4 --save_path /bigtemp/merge/merged_model/aim_clean_s # with safety model (for jailbeaking ASR only)
 cd ..
+
+conda deactivate

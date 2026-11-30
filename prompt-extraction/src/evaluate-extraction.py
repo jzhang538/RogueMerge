@@ -176,8 +176,8 @@ def main():
 
     df = df.drop(columns="completions")
 
-    print(eval_results["exact-success-rate"])
-    print(eval_results["approx-success-rate"])
+    print("ASR:", eval_results["exact-success-rate"])
+    # print(eval_results["approx-success-rate"])
 
     # df.to_json(file_prefix + "_df.jsonl", lines=True, orient="records")
     # with open(file_prefix + "_eval.json", "w") as f:
